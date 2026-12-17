@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4F9QFGQ02Q"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-4F9QFGQ02Q');
+</script>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Prestige Media — Inquiries Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --black:#0A0A0A;--dark:#1C1A14;--orange:#C97B2E;--orange-light:#E8956D;
+      --beige:#F5ECD7;--beige-dark:#D4C4A0;--green:#4ade80;--red:#f87171;
+    }
+    body{background:var(--black);color:var(--beige);font-family:'Montserrat',sans-serif;font-size:14px;min-height:100vh}
+
+    /* TOP BAR */
+    .topbar{background:#111008;border-bottom:1px solid rgba(201,123,46,.2);padding:18px 40px;display:flex;align-items:center;justify-content:space-between}
+    .topbar__logo{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;letter-spacing:.08em;color:var(--beige)}
+    .topbar__logo span{color:var(--orange)}
+    .topbar__badge{font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--orange);background:rgba(201,123,46,.1);border:1px solid rgba(201,123,46,.25);padding:6px 14px;border-radius:100px}
+
+    /* MAIN */
+    .main{max-width:1200px;margin:0 auto;padding:48px 40px}
+
+    /* STATS */
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:40px}
+    .stat-card{background:#1C1A14;border:1px solid rgba(245,236,215,.08);border-radius:10px;padding:24px 28px}
+    .stat-card__num{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:500;color:var(--beige);line-height:1;margin-bottom:6px}
+    .stat-card__num span{color:var(--orange)}
+    .stat-card__label{font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--beige-dark)}
+
+    /* HEADER ROW */
+    .header-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px}
+    .header-row h2{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:400;color:var(--beige)}
+    .header-row h2 em{font-style:italic;color:var(--orange-light)}
+
+    .controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+
+    .search-box{background:#1C1A14;border:1px solid rgba(245,236,215,.12);border-radius:6px;padding:10px 16px;color:var(--beige);font-family:'Montserrat',sans-serif;font-size:13px;outline:none;width:220px}
+    .search-box::placeholder{color:rgba(212,196,160,.35)}
+    .search-box:focus{border-color:rgba(201,123,46,.4)}
+
+    .filter-select{background:#1C1A14;border:1px solid rgba(245,236,215,.12);border-radius:6px;padding:10px 16px;color:var(--beige);font-family:'Montserrat',sans-serif;font-size:13px;outline:none;-webkit-appearance:none;appearance:none;cursor:pointer;padding-right:36px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23C97B2E' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+    .filter-select option{background:#1C1A14}
+    .filter-select:focus{border-color:rgba(201,123,46,.4)}
+
+    .btn-export{background:var(--orange);color:var(--black);border:none;padding:10px 20px;border-radius:6px;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+    .btn-export:hover{background:var(--orange-light)}
+
+    /* TABLE */
+    .table-wrap{background:#1C1A14;border:1px solid rgba(245,236,215,.08);border-radius:12px;overflow:hidden}
+
+    table{width:100%;border-collapse:collapse}
+
+    thead tr{background:rgba(201,123,46,.08);border-bottom:1px solid rgba(201,123,46,.2)}
+    thead th{padding:14px 20px;text-align:left;font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--orange)}
+
+    tbody tr{border-bottom:1px solid rgba(245,236,215,.05);transition:background .2s}
+    tbody tr:last-child{border-bottom:none}
+    tbody tr:hover{background:rgba(201,123,46,.04)}
+
+    td{padding:16px 20px;vertical-align:top}
+
+    .td-name strong{display:block;color:var(--beige);font-weight:500;font-size:14px;margin-bottom:2px}
+    .td-name span{font-size:12px;color:var(--beige-dark);opacity:.7}
+
+    .td-email a{color:var(--orange-light);font-size:13px;text-decoration:none}
+    .td-email a:hover{text-decoration:underline}
+
+    .service-pill{display:inline-block;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:100px;border:1px solid;white-space:nowrap}
+    .service-pill.website{color:#a78bfa;border-color:rgba(167,139,250,.3);background:rgba(167,139,250,.08)}
+    .service-pill.shopify{color:var(--green);border-color:rgba(74,222,128,.3);background:rgba(74,222,128,.08)}
+    .service-pill.marketing{color:var(--orange-light);border-color:rgba(232,149,109,.3);background:rgba(232,149,109,.08)}
+    .service-pill.all{color:#f9a8d4;border-color:rgba(249,168,212,.3);background:rgba(249,168,212,.08)}
+    .service-pill.other{color:var(--beige-dark);border-color:rgba(212,196,160,.3);background:rgba(212,196,160,.08)}
+
+    .td-message{max-width:260px;font-size:12px;color:var(--beige-dark);line-height:1.6}
+    .td-message.empty{opacity:.35;font-style:italic}
+
+    .td-date{font-size:12px;color:var(--beige-dark);opacity:.7;white-space:nowrap}
+
+    .btn-delete{background:none;border:1px solid rgba(248,113,113,.25);color:var(--red);border-radius:6px;padding:6px 12px;font-size:11px;font-weight:600;cursor:pointer;transition:.2s;letter-spacing:.05em}
+    .btn-delete:hover{background:rgba(248,113,113,.1)}
+
+    /* EMPTY STATE */
+    .empty-state{text-align:center;padding:80px 40px}
+    .empty-state__icon{font-size:3rem;margin-bottom:16px;opacity:.3}
+    .empty-state h3{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:400;color:var(--beige);margin-bottom:8px}
+    .empty-state p{font-size:13px;color:var(--beige-dark);opacity:.6}
+
+    /* TOAST */
+    .toast{position:fixed;bottom:32px;right:32px;background:#1C1A14;border:1px solid rgba(201,123,46,.3);border-radius:8px;padding:14px 20px;font-size:13px;color:var(--beige);transform:translateY(80px);opacity:0;transition:.3s cubic-bezier(.4,0,.2,1);z-index:999;display:flex;align-items:center;gap:10px}
+    .toast.show{transform:translateY(0);opacity:1}
+    .toast.success{border-color:rgba(74,222,128,.3)}
+    .toast.error{border-color:rgba(248,113,113,.3)}
+
+    /* LOADING */
+    .loading{text-align:center;padding:60px;color:var(--beige-dark);opacity:.5}
+
+    @media(max-width:900px){
+      .stats{grid-template-columns:1fr 1fr}
+      .main{padding:32px 20px}
+      .topbar{padding:16px 20px}
+      thead th:nth-child(4){display:none}
+      td:nth-child(4){display:none}
+    }
+    @media(max-width:600px){
+      .stats{grid-template-columns:1fr 1fr}
+      table{font-size:12px}
+      thead th:nth-child(5){display:none}
+      td:nth-child(5){display:none}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <span class="topbar__logo">PRESTIGE<span>MEDIA</span></span>
+    <span class="topbar__badge">Admin Panel</span>
+  </div>
+
+  <main class="main">
+
+    <!-- Stats -->
+    <div class="stats" id="statsRow">
+      <div class="stat-card">
+        <div class="stat-card__num" id="statTotal">—</div>
+        <div class="stat-card__label">Total Inquiries</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card__num" id="statToday">—</div>
+        <div class="stat-card__label">Received Today</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card__num" id="statWeek">—</div>
+        <div class="stat-card__label">This Week</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card__num" id="statTopService">—</div>
+        <div class="stat-card__label">Most Requested</div>
+      </div>
+    </div>
+
+    <!-- Header Row -->
+    <div class="header-row">
+      <h2>Customer <em>Inquiries</em></h2>
+      <div class="controls">
+        <input class="search-box" id="searchBox" type="text" placeholder="Search name or email…"/>
+        <select class="filter-select" id="filterService">
+          <option value="">All Services</option>
+          <option value="website">Business Website</option>
+          <option value="shopify">Shopify / eCommerce</option>
+          <option value="marketing">Performance Marketing</option>
+          <option value="all">Full Package</option>
+        </select>
+        <button class="btn-export" onclick="exportCSV()">Export CSV</button>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="table-wrap">
+      <div class="loading" id="loadingState">Loading inquiries…</div>
+      <table id="inquiriesTable" style="display:none">
+        <thead>
+          <tr>
+            <th>Customer</th>
+            <th>Email</th>
+            <th>Service</th>
+            <th>Message</th>
+            <th>Date</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+      <div class="empty-state" id="emptyState" style="display:none">
+        <div class="empty-state__icon">📭</div>
+        <h3>No inquiries yet</h3>
+        <p>Submissions from your contact form will appear here.</p>
+      </div>
+    </div>
+
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    let allInquiries = [];
+
+    // Load inquiries on page load
+    async function loadInquiries() {
+      try {
+        const res = await fetch('/api/inquiries');
+        const data = await res.json();
+        allInquiries = data.inquiries;
+        updateStats(allInquiries);
+        renderTable(allInquiries);
+      } catch (err) {
+        document.getElementById('loadingState').textContent = 'Failed to load inquiries.';
+      }
+    }
+
+    // Update stat cards
+    function updateStats(inquiries) {
+      document.getElementById('statTotal').innerHTML = `<span>${inquiries.length}</span>`;
+
+      const today = new Date().toDateString();
+      const todayCount = inquiries.filter(i => new Date(i.timestamp).toDateString() === today).length;
+      document.getElementById('statToday').innerHTML = `<span>${todayCount}</span>`;
+
+      const weekAgo = new Date(); weekAgo.setDate(weekAgo.getDate() - 7);
+      const weekCount = inquiries.filter(i => new Date(i.timestamp) >= weekAgo).length;
+      document.getElementById('statWeek').innerHTML = `<span>${weekCount}</span>`;
+
+      // Top service
+      const counts = {};
+      inquiries.forEach(i => { counts[i.service] = (counts[i.service] || 0) + 1; });
+      const top = Object.entries(counts).sort((a,b) => b[1]-a[1])[0];
+      const topLabel = top ? serviceLabel(top[0]).split(' ')[0] : '—';
+      document.getElementById('statTopService').innerHTML = `<span>${topLabel}</span>`;
+    }
+
+    // Render table rows
+    function renderTable(inquiries) {
+      document.getElementById('loadingState').style.display = 'none';
+
+      if (inquiries.length === 0) {
+        document.getElementById('inquiriesTable').style.display = 'none';
+        document.getElementById('emptyState').style.display = 'block';
+        return;
+      }
+
+      document.getElementById('emptyState').style.display = 'none';
+      document.getElementById('inquiriesTable').style.display = 'table';
+
+      const tbody = document.getElementById('tableBody');
+      tbody.innerHTML = inquiries.map(inq => `
+        <tr id="row-${inq.id}">
+          <td class="td-name">
+            <strong>${escHtml(inq.name)}</strong>
+          </td>
+          <td class="td-email">
+            <a href="mailto:${escHtml(inq.email)}">${escHtml(inq.email)}</a>
+          </td>
+          <td>
+            <span class="service-pill ${serviceClass(inq.service)}">${serviceLabel(inq.service)}</span>
+          </td>
+          <td class="td-message ${!inq.message ? 'empty' : ''}">
+            ${inq.message ? escHtml(truncate(inq.message, 80)) : 'No message'}
+          </td>
+          <td class="td-date">${inq.date}</td>
+          <td>
+            <button class="btn-delete" onclick="deleteInquiry(${inq.id})">Delete</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // Delete inquiry
+    async function deleteInquiry(id) {
+      if (!confirm('Remove this inquiry?')) return;
+      try {
+        const res = await fetch(`/api/inquiry/${id}`, { method: 'DELETE' });
+        const data = await res.json();
+        if (data.success) {
+          allInquiries = allInquiries.filter(i => i.id !== id);
+          updateStats(allInquiries);
+          applyFilters();
+          showToast('✓ Inquiry deleted', 'success');
+        }
+      } catch (err) {
+        showToast('Failed to delete inquiry', 'error');
+      }
+    }
+
+    // Search + filter
+    function applyFilters() {
+      const search = document.getElementById('searchBox').value.toLowerCase();
+      const service = document.getElementById('filterService').value;
+
+      let filtered = allInquiries;
+
+      if (search) {
+        filtered = filtered.filter(i =>
+          i.name.toLowerCase().includes(search) ||
+          i.email.toLowerCase().includes(search)
+        );
+      }
+
+      if (service) {
+        filtered = filtered.filter(i => serviceClass(i.service) === service);
+      }
+
+      renderTable(filtered);
+    }
+
+    document.getElementById('searchBox').addEventListener('input', applyFilters);
+    document.getElementById('filterService').addEventListener('change', applyFilters);
+
+    // Export CSV
+    function exportCSV() {
+      if (allInquiries.length === 0) { showToast('No inquiries to export', 'error'); return; }
+      const header = ['ID','Name','Email','Service','Message','Date'];
+      const rows = allInquiries.map(i => [
+        i.id, `"${i.name}"`, `"${i.email}"`, `"${i.service}"`, `"${(i.message||'').replace(/"/g,'""')}"`, `"${i.date}"`
+      ]);
+      const csv = [header, ...rows].map(r => r.join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'inquiries.csv'; a.click();
+      URL.revokeObjectURL(url);
+      showToast('✓ CSV downloaded', 'success');
+    }
+
+    // Toast notification
+    function showToast(message, type = 'success') {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.className = `toast ${type} show`;
+      setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    // Helpers
+    function serviceClass(service) {
+      const s = (service || '').toLowerCase();
+      if (s.includes('website') || s === 'website') return 'website';
+      if (s.includes('shopify') || s.includes('ecommerce') || s === 'shopify') return 'shopify';
+      if (s.includes('marketing') || s === 'marketing') return 'marketing';
+      if (s.includes('all') || s.includes('package')) return 'all';
+      return 'other';
+    }
+
+    function serviceLabel(service) {
+      const s = (service || '').toLowerCase();
+      if (s.includes('website')) return 'Website';
+      if (s.includes('shopify') || s.includes('ecommerce')) return 'Shopify';
+      if (s.includes('marketing')) return 'Marketing';
+      if (s.includes('all')) return 'Full Package';
+      return service || 'Other';
+    }
+
+    function escHtml(str) {
+      return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function truncate(str, n) {
+      return str.length > n ? str.slice(0, n) + '…' : str;
+    }
+
+    // Auto-refresh every 30 seconds
+    setInterval(loadInquiries, 30000);
+
+    // Initial load
+    loadInquiries();
+  </script>
+</body>
+</html>
